@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026年 おみくじ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f0f0f;
+      color: #f2f2f2;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      width: 92%;
+      max-width: 420px;
+      background: #1c1c1c;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+    }
+    input {
+      background: #2a2a2a;
+      color: #fff;
+    }
+    button {
+      background: #3b82f6;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+    .result {
+      margin-top: 14px;
+      padding: 12px;
+      background: #262626;
+      border-radius: 10px;
+      line-height: 1.5;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .warn {
+      color: #f87171;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>2026年 おみくじ</h1>
+    <input id="name" type="text" placeholder="名前を入力してください">
+    <button onclick="draw()">引く</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const omikuzi = [
+      "でっかいシマウマに金玉を蹴られて死ぬ",
+      "オットセイに金玉食いちぎられて7月に死ぬ",
+      "5月に梅毒にかかる",
+      "オートバイにお気を付けください。脚を轢かれてしまいます",
+      "大吉",
+      "例年通り、みじめな人生です。野垂れ死ぬことのないようにお気をつけて"
+    ];
+
+    function draw() {
+      const nameInput = document.getElementById("name");
+      const name = nameInput.value.trim();
+      const out = document.getElementById("result");
+
+      if (name === "") {
+        out.innerHTML = '<span class="warn">もしかして字が読めないタイプ？名前を入れてください。</span>';
+        return;
+      }
+
+      const result = omikuzi[Math.floor(Math.random() * omikuzi.length)];
+      out.textContent = `${name}さんの2026年の運勢は：${result}`;
+    }
+  </script>
+</body>
+</html>
